@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أدعية عشوائية</title>
+  <style>
+    :root {
+      --primary: #7d5fff; 
+      --primary-dark: #5b3fc7;
+      --bg: #f6f3ff; 
+      --text: #2d2d2d;
+    }
+    body {
+      margin: 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(125,95,255,0.2);
+      max-width: 650px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 {
+      color: var(--primary-dark);
+      margin: 0 0 12px;
+      font-size: 1.6rem;
+    }
+    .dua {
+      font-size: 1.2rem;
+      line-height: 2;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      min-height: 100px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.secondary {
+      background: #ede7ff;
+      color: var(--primary-dark);
+    }
+    .count {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>أدعية عشوائية</h1>
+    <div id="dua" class="dua"></div>
+    <div class="controls">
+      <button id="nextBtn">دعاء آخر</button>
+      <button id="copyBtn" class="secondary">نسخ</button>
+    </div>
+    <div id="count" class="count"></div>
+  </div>
+
+  <script>
+    const DUAS = [
+      "اللهم اجعل لنا من كل هم فرجًا ومن كل ضيق مخرجًا ومن كل بلاء عافية، وارزقنا من حيث لا نحتسب، واجعل حياتنا مليئة بذكرك وشكرك وحسن عبادتك.",
+      "اللهم إنا نسألك رحمة من عندك تهدي بها قلوبنا، وتجمع بها شملنا، وتصلح بها أحوالنا، وتدفع بها عنا الفتن والبلاء، وتعصمنا بها من كل سوء.",
+      "اللهم يا حي يا قيوم برحمتك نستغيث، أصلح لنا شأننا كله، ولا تكلنا إلى أنفسنا طرفة عين، واغفر لنا ولوالدينا ولأحبابنا، وبلغنا الجنة بغير حساب ولا عذاب.",
+      "اللهم اغفر لنا ذنوبنا كلها، دقها وجلها، أولها وآخرها، سرها وعلانيتها، واجعلنا من التائبين الصادقين المقبولين.",
+      "اللهم ارزقنا قلوبًا سليمة، ونفوسًا مطمئنة، وأرواحًا هادئة، وارزقنا لذة النظر إلى وجهك الكريم والشوق إلى لقائك.",
+      "اللهم اجعلنا من الذين تحبهم ويحبونك، واغفر لنا ما تقدم من ذنوبنا وما تأخر، وأصلح نياتنا وأعمالنا، وتجاوز عن تقصيرنا وضعفنا.",
+      "اللهم ارزقنا حسن الخاتمة، ونجنا من الفتن ما ظهر منها وما بطن، وارزقنا الفردوس الأعلى من غير حساب ولا عذاب.",
+      "اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا وجلاء أحزاننا وذهاب همومنا وغمومنا، وألهمنا تلاوته آناء الليل وأطراف النهار.",
+      "اللهم ارزقنا الرزق الحلال الطيب المبارك فيه، وبارك لنا في أعمارنا وأعمالنا، واغننا بفضلك عن من سواك.",
+      "اللهم اجعلنا من أهل الجنة الذين لا خوف عليهم ولا هم يحزنون، واغفر لنا ولمن أحببنا فيك ولجميع المسلمين.",
+      "اللهم ارزقنا صحبة نبيك محمد ﷺ في الفردوس الأعلى، واسقنا من حوضه شربة لا نظمأ بعدها أبدًا، واحشرنا تحت لوائه يوم القيامة.",
+      "اللهم اجعلنا من الذين يستمعون القول فيتبعون أحسنه، وثبتنا على الصراط المستقيم، واغفر لنا ولآبائنا ولأمهاتنا ولجميع المسلمين.",
+      "اللهم ارزقنا البر بوالدينا أحياءً وأمواتًا، واغفر لهما كما ربيانا صغارًا، واغمر قبورهم بالنور والرحمة والرضوان.",
+      "اللهم اجعلنا شاكرين لنعمتك، راضين بقضائك، صابرين على بلائك، قائمين بحقك، مقبلين على طاعتك، متوكلين عليك في كل أمرنا.",
+      "اللهم إنا نعوذ بك من قلب لا يخشع، ومن عين لا تدمع، ومن دعاء لا يسمع، ومن نفس لا تشبع، ونعوذ بك من علم لا ينفع.",
+      "اللهم اجعلنا ممن طال عمره وحسن عمله، وارزقنا حياة طيبة وميتة سوية ومردًا غير مخزٍ ولا فاضح.",
+      "اللهم احفظ بلادنا وبلاد المسلمين من كل سوء وفتنة، وأدم علينا الأمن والإيمان، والسلامة والإسلام.",
+      "اللهم اشفِ مرضانا ومرضى المسلمين شفاءً تامًا عاجلًا لا يغادر سقماً، وبارك لهم في صحتهم وأعمارهم.",
+      "اللهم ارفع عنا الوباء والبلاء، والغلاء والفتن ما ظهر منها وما بطن، واحفظنا بحفظك التام، ورعايتك الدائمة.",
+      "اللهم اجعل هذا اليوم شاهدًا لنا لا علينا، واغفر ذنوبنا، واستر عيوبنا، واقض حوائجنا، وحقق آمالنا، ويسر أمورنا.",
+      "اللهم ارزقنا القناعة والرضا، واصرف عنا الحسد والكبر والرياء، واملأ قلوبنا حبًا لك ولرسولك ولعبادك الصالحين.",
+      "اللهم اجعلنا سببًا في إدخال السرور على قلوب الناس، وارزقنا الإخلاص في القول والعمل، واجعلنا مباركين أينما كنا.",
+      "اللهم بارك لنا في أوقاتنا وأعمارنا، وأعنّا على ذكرك وشكرك وحسن عبادتك، واغفر لنا تقصيرنا وجهلنا.",
+      "اللهم اجعل آخر كلامنا من الدنيا شهادة أن لا إله إلا الله، وأن محمدًا رسول الله، وثبّتنا عند السؤال.",
+      "اللهم وسّع لنا في أرزاقنا، وبارك لنا فيما أعطيتنا، وأعنا على طاعتك وشكرك، وحسن عبادتك.",
+      "اللهم اغفر لنا خطايانا، وكفّر عنا سيئاتنا، وتوفنا مع الأبرار، واحشرنا مع النبيين والصديقين والشهداء.",
+      "اللهم اجعلنا من أهل قيام الليل، ومن الذاكرين الله كثيرًا والذاكرات، ومن الذين لا تلهيهم تجارة ولا بيع عن ذكرك.",
+      "اللهم اجعل أعمالنا خالصة لوجهك الكريم، وارزقنا التوفيق والسداد في كل خطوة، ونوّر دروبنا بنورك.",
+      "اللهم اجعلنا من ورثة جنة النعيم، وأنعم علينا بلقائك، ولا تحرمنا صحبة نبيك محمد ﷺ.",
+      "اللهم اجعلنا من الذين تقول لهم يوم القيامة: ادخلوا الجنة بسلام، آمنين فرحين برضاك عنا."
+    ];
+
+    function shuffle(arr){
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random() * (i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let order = shuffle([...DUAS]);
+    let idx = 0;
+
+    const duaEl = document.getElementById('dua');
+    const countEl = document.getElementById('count');
+    const nextBtn = document.getElementById('nextBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function updateCount(){
+      countEl.textContent = `المتبقي: ${order.length - idx} / ${order.length}`;
+    }
+
+    function showNext(){
+      if(idx >= order.length){
+        order = shuffle([...DUAS]);
+        idx = 0;
+      }
+      duaEl.textContent = order[idx++];
+      updateCount();
+    }
+
+    async function copyDua(){
+      try{
+        await navigator.clipboard.writeText(duaEl.textContent);
+        copyBtn.textContent = "✓ تم النسخ";
+        setTimeout(()=>copyBtn.textContent="نسخ",1500);
+      }catch{alert("لم يتم النسخ");}
+    }
+
+    nextBtn.addEventListener('click', showNext);
+    copyBtn.addEventListener('click', copyDua);
+
+    showNext();
+  </script>
+</body>
+</html>
